@@ -1,23 +1,25 @@
-import { Directive, ElementRef, HostListener, input, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, inject, input, Renderer2 } from '@angular/core';
 
 @Directive({
     selector: '[highlight]',
+    host: {
+        '(mouseenter)': 'onMouseEnter()',
+        '(mouseleave)': 'onMouseLeave()',
+    },
 })
 export class Highlight {
     highlight = input.required<string>();
 
-    constructor(
-        private el: ElementRef,
-        private renderer: Renderer2,
-    ) {}
+    private el = inject(ElementRef);
+    private renderer = inject(Renderer2);
 
     // Listen for mouseenter event on the host element
-    @HostListener('mouseenter') onMouseEnter() {
+    onMouseEnter() {
         this.changeBackground(this.highlight());
     }
 
     // Listen for mouseleave event on the host element
-    @HostListener('mouseleave') onMouseLeave() {
+    onMouseLeave() {
         this.changeBackground('');
     }
 
