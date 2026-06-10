@@ -1,0 +1,16 @@
+:host{
+    display: block;
+    width: 100%;
+}
+
+.big-number{
+    font-size: 64px;
+    font-weight: bold;
+    border: 1px solid #d1d1d1;
+    padding: 16px;
+    border-radius: 16px;
+
+    &:hover{
+        cursor: pointer;
+    }
+}

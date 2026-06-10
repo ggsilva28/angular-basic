@@ -1,0 +1,9 @@
+<div class="my-dashboard-container">
+    <h1>My Dashboard</h1>
+
+    <div class="big-numbers">
+        @for (bigNumber of bigNumbers(); track $index) {
+            <app-big-number [number]="bigNumber" />
+        }
+    </div>
+</div>
