@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { IBigNumber } from '../../types/dashboard.type';
 import { MultiplyBigNumberPipe } from '../../pipes/multiply-big-number-pipe';
 
@@ -6,6 +6,7 @@ import { MultiplyBigNumberPipe } from '../../pipes/multiply-big-number-pipe';
   selector: 'app-big-number',
   imports: [MultiplyBigNumberPipe],
   templateUrl: './big-number.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './big-number.scss',
 })
 export class BigNumber {
